@@ -20,23 +20,35 @@ An Artifact-styled, strictly typed **TypeScript + React 19 + Redux Toolkit + Tai
 - **Language:** TypeScript (`strict: true`)
 - **Frontend:** React 19, React Router v7, Tailwind CSS v4, Recharts, React Hot Toast, React Icons
 - **State & Persistence:** Redux Toolkit (`questions`, `filters`, `progress`, `theme` slices) with `localStorage` persistence
-- **Tooling:** Vite 8, Oxlint
+- **Tooling & Testing:** Vite 8, Oxlint, Vitest + React Testing Library, `vite-plugin-pwa` (Workbox offline cache), GitHub Actions CI & GitHub Pages
 
 ## Folder Structure
 
 ```text
+├── .githooks/
+│   └── pre-push                    # Runs typecheck, lint, and tests before git push
+├── .github/workflows/
+│   ├── ci.yml                      # PR & branch CI (typecheck, lint, test, build)
+│   └── deploy-pages.yml            # Verified production deploy to GitHub Pages
 ├── index.html
 ├── package.json
 ├── tsconfig.json
-├── vite.config.js
+├── vite.config.ts                  # Vite + PWA manifest/Workbox + configurable base path
+├── vitest.config.ts                # jsdom test environment configuration
 ├── postcss.config.js
 ├── public/
-│   └── favicon.svg
+│   ├── favicon.svg
+│   ├── pwa-192x192.png
+│   └── pwa-512x512.png
 └── src/
-    ├── App.tsx                     # Router root
-    ├── main.tsx                    # React entry & initial theme bootstrap
+    ├── App.tsx                     # Router root (basename-aware for GitHub Pages)
+    ├── main.tsx                    # React entry, theme bootstrap & service worker registration
     ├── index.css                   # Tailwind v4 setup & Artifact design tokens
     ├── vite-env.d.ts
+    ├── pwa/
+    │   └── registerSw.tsx          # Offline readiness & update reload toast
+    ├── test/
+    │   └── setup.ts                # Vitest + Testing Library DOM setup
     ├── types/
     │   └── index.ts                # Core domain & Redux state interfaces
     ├── data/
@@ -88,8 +100,16 @@ npm run dev        # Start local Vite dev server (http://localhost:3000)
 
 ```bash
 npm run dev        # Start development server
-npm run typecheck  # Run TypeScript check (requires tsc in PATH or installed locally)
+npm run typecheck  # Run TypeScript check
 npm run lint       # Run Oxlint across the repository
-npm run build      # Build production bundle into dist/
+npm test           # Run Vitest unit & integration test suite
+npm run test:watch # Run Vitest in watch mode
+npm run build      # Build production bundle into dist/ (set VITE_BASE_PATH=/repo/ for subpath hosting)
 npm run preview    # Preview production build locally
 ```
+
+## Hosting on GitHub Pages
+
+Pushes to `main` automatically run `.github/workflows/deploy-pages.yml` (`typecheck`, `lint`, `test`, subpath build with `VITE_BASE_PATH=/frontend_interview-prep/`, SPA `404.html` fallback, and Workbox PWA asset caching) and deploy to:
+
+`https://prabhanjansp.github.io/frontend_interview-prep/`
