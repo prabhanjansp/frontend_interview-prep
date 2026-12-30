@@ -25,6 +25,8 @@ An Artifact-styled, strictly typed **TypeScript + React 19 + Redux Toolkit + Tai
 ## Folder Structure
 
 ```text
+├── .githooks/
+│   └── pre-push                    # Runs typecheck, lint, and tests before git push
 ├── .github/workflows/
 │   ├── ci.yml                      # PR & branch CI (typecheck, lint, test, build)
 │   └── deploy-pages.yml            # Verified production deploy to GitHub Pages
