@@ -13,7 +13,6 @@ export default defineConfig(({ mode }) => {
       react(),
       VitePWA({
         registerType: 'prompt',
-        includeAssets: ['favicon.svg', 'pwa-192x192.png', 'pwa-512x512.png'],
         manifest: {
           name: 'FrontendPrep — Interview Workspace',
           short_name: 'FrontendPrep',
@@ -53,6 +52,26 @@ export default defineConfig(({ mode }) => {
     build: {
       outDir: 'dist',
       sourcemap: true,
+      rolldownOptions: {
+        output: {
+          codeSplitting: {
+            groups: [
+              {
+                name: 'vendor-react',
+                test: /node_modules\/(react|react-dom|react-router|react-router-dom)\//,
+              },
+              {
+                name: 'vendor-redux',
+                test: /node_modules\/(@reduxjs\/toolkit|react-redux|immer|reselect)\//,
+              },
+              {
+                name: 'vendor-icons',
+                test: /node_modules\/react-icons\//,
+              },
+            ],
+          },
+        },
+      },
     },
     css: {
       postcss: './postcss.config.js',
