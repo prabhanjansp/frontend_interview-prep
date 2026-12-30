@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client';
 import { Provider } from 'react-redux';
 import App from './App';
 import './index.css';
+import { registerAppServiceWorker } from './pwa/registerSw';
 import { store } from './store';
 
 const savedTheme = localStorage.getItem('theme');
@@ -25,3 +26,7 @@ ReactDOM.createRoot(rootElement).render(
     </Provider>
   </React.StrictMode>
 );
+
+if (import.meta.env.PROD) {
+  registerAppServiceWorker();
+}
